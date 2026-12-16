@@ -51,6 +51,7 @@ dependencies {
     ksp("androidx.room:room-compiler:2.8.5")
     implementation("androidx.room:room-ktx:2.8.5")
     testImplementation(libs.junit)
+    testImplementation("org.mockito:mockito-core:5.25.0")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
