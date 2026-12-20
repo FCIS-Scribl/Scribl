@@ -28,8 +28,6 @@
         android:layout_height="197dp"
         android:layout_marginTop="132dp"
         android:background="@drawable/rounded_shape"
-        android:clipToOutline="true"
-        android:contentDescription="Scribl welcome illustration"
         android:scaleType="fitCenter"
         android:src="@drawable/app_icon"
         app:layout_constraintEnd_toEndOf="parent"

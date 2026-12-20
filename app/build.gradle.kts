@@ -38,6 +38,8 @@ android {
 }
 
 dependencies {
+    debugImplementation("com.asu.fcis.scribl_flutter:flutter_debug:1.0")
+    releaseImplementation("com.asu.fcis.scribl_flutter:flutter_release:1.0")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
