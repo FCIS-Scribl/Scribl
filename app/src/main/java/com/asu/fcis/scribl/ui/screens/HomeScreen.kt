@@ -2,6 +2,7 @@
 package com.asu.fcis.scribl.ui.screens
 import kotlinx.coroutines.flow.flowOf
 import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.*
@@ -124,6 +125,28 @@ fun HomeScreen(
             },
             shape = RoundedCornerShape(14.dp)
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Open Flutter Notes Button
+        Button(
+            onClick = {
+                val intent = io.flutter.embedding.android.FlutterActivity
+                    .withCachedEngine("scribl_engine_id")
+                    .build(context)
+                context.startActivity(intent)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = DarkBlue)
+        ) {
+            Text(
+                text = "Open Flutter Notes Screen",
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -350,6 +373,8 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(25.dp))
         }
     }
+    Spacer(modifier = Modifier.height(12.dp))
+
 
     // Add Category Dialog
     if (showAddCategoryDialog) {

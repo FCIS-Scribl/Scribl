@@ -12,6 +12,9 @@ import com.asu.fcis.scribl.data.NoteEntity
 import com.asu.fcis.scribl.data.ScriblDatabase
 import com.asu.fcis.scribl.ui.theme.ScriblTheme
 import com.asu.fcis.scribl.ui.screens.HomeScreen
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -21,6 +24,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Initialize and cache FlutterEngine for add-to-app
+        val flutterEngine = FlutterEngine(this)
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        )
+        FlutterEngineCache.getInstance().put("scribl_engine_id", flutterEngine)
 
         // Add initial data to the database
         val database = ScriblDatabase.getDatabase(applicationContext)
