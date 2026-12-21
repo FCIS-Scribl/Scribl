@@ -37,6 +37,7 @@
         <activity android:name=".CategoriesActivity" android:exported="false" />
         <activity android:name=".ArchiveActivity" android:exported="false" />
         <activity android:name=".AllNotesActivity" android:exported="false" />
+        <activity android:name=".AiAssistantActivity" android:exported="false" />
 
         <activity
             android:name="io.flutter.embedding.android.FlutterActivity"
