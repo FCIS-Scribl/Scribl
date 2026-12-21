@@ -17,6 +17,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val geminiApiKey = providers.gradleProperty("GEMINI_API_KEY")
+            .orElse(providers.environmentVariable("GEMINI_API_KEY"))
+            .orNull.orEmpty()
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
     }
 
     buildTypes {
@@ -29,6 +35,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     buildFeatures {
+        buildConfig = true
         compose = true
     }
     kotlin {
@@ -52,10 +59,23 @@ dependencies {
     ksp("androidx.room:room-compiler:2.8.5")
     implementation("androidx.room:room-ktx:2.8.5")
     testImplementation(libs.junit)
+    testImplementation("org.json:json:20240303")
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+}
+
+val runGeminiCliTest = providers.gradleProperty("runGeminiCliTest")
+    .map(String::toBoolean)
+    .getOrElse(false)
+
+tasks.withType<Test>().configureEach {
+    systemProperty("runGeminiCliTest", runGeminiCliTest.toString())
+    if (runGeminiCliTest) {
+        testLogging.showStandardStreams = true
+    }
 }

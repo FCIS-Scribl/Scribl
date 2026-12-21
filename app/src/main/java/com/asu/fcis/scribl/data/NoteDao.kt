@@ -25,6 +25,21 @@ interface NoteDao {
     ORDER BY is_pinned DESC, updated_at DESC
 """)
     fun searchNotes(searchQuery: String): Flow<List<NoteEntity>>
+
+    @Query("""
+        SELECT * FROM notes
+        WHERE title LIKE '%' || :query || '%'
+           OR content LIKE '%' || :query || '%'
+        ORDER BY is_pinned DESC, updated_at DESC
+    """)
+    suspend fun findNotes(query: String): List<NoteEntity>
+
+    @Query("SELECT * FROM notes ORDER BY updated_at DESC LIMIT :limit")
+    suspend fun getRecentNotes(limit: Int): List<NoteEntity>
+
+    @Query("SELECT * FROM notes WHERE category_id = :categoryId ORDER BY updated_at DESC")
+    suspend fun getNotesForCategory(categoryId: Int): List<NoteEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNote(note: NoteEntity): Long
 

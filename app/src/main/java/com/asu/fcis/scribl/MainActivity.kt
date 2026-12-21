@@ -7,9 +7,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
+import com.asu.fcis.scribl.agent.NotesAgent
 import com.asu.fcis.scribl.data.CategoryEntity
+import com.asu.fcis.scribl.data.GeminiInteractionsClient
 import com.asu.fcis.scribl.data.NoteEntity
+import com.asu.fcis.scribl.data.NoteRepositoryImpl
 import com.asu.fcis.scribl.data.ScriblDatabase
+import com.asu.fcis.scribl.domain.NotesAgentTools
 import com.asu.fcis.scribl.ui.theme.ScriblTheme
 import com.asu.fcis.scribl.ui.screens.HomeScreen
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,6 +25,7 @@ import kotlinx.coroutines.launch
 import java.util.Date
 
 class MainActivity : ComponentActivity() {
+    private lateinit var notesAgent: NotesAgent
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,6 +39,10 @@ class MainActivity : ComponentActivity() {
 
         // Add initial data to the database
         val database = ScriblDatabase.getDatabase(applicationContext)
+        notesAgent = NotesAgent(
+            gemini = GeminiInteractionsClient(BuildConfig.GEMINI_API_KEY),
+            notesTools = NotesAgentTools(NoteRepositoryImpl(database.noteDao()))
+        )
 
         lifecycleScope.launch(Dispatchers.IO) {
             val noteDao = database.noteDao()
@@ -141,5 +150,8 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+
     }
+
+    suspend fun runNotesAgent(message: String): String = notesAgent.run(message)
 }
