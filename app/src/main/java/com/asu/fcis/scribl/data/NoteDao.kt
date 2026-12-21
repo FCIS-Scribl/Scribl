@@ -18,6 +18,9 @@ interface NoteDao {
 
     @Query("SELECT * FROM notes WHERE category_id = :categoryId")
     fun getNotesByCategory(categoryId: Int): Flow<List<NoteEntity>>
+
+    @Query("SELECT * FROM notes WHERE category_id = :categoryId")
+    suspend fun getNotesByCategoryList(categoryId: Int): List<NoteEntity>
     @Query("""
     SELECT * FROM notes
     WHERE title LIKE '%' || :searchQuery || '%'
@@ -25,6 +28,17 @@ interface NoteDao {
     ORDER BY is_pinned DESC, updated_at DESC
 """)
     fun searchNotes(searchQuery: String): Flow<List<NoteEntity>>
+
+    @Query("""
+    SELECT * FROM notes
+    WHERE title LIKE '%' || :searchQuery || '%'
+       OR content LIKE '%' || :searchQuery || '%'
+    ORDER BY is_pinned DESC, updated_at DESC
+""")
+    suspend fun searchNotesList(searchQuery: String): List<NoteEntity>
+
+    @Query("SELECT * FROM notes ORDER BY created_at DESC LIMIT :limit")
+    suspend fun getRecentNotesList(limit: Int): List<NoteEntity>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNote(note: NoteEntity): Long
 
