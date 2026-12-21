@@ -1,0 +1,22 @@
+[33mea0bb05[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mnada[m[33m, [m[1;31morigin/nada[m[33m)[m HEAD@{0}: commit: Flutter Integration
+[33m64d574e[m HEAD@{1}: commit: Add Delete Category Feature
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{2}: merge main: Fast-forward
+[33m91f7795[m HEAD@{3}: checkout: moving from main to nada
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{4}: checkout: moving from nada to main
+[33m91f7795[m HEAD@{5}: reset: moving to origin/nada
+[33ma7790fe[m HEAD@{6}: checkout: moving from main to nada
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{7}: reset: moving to fc2665bd387748091c24e9ce7e4fa54da7677457
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{8}: checkout: moving from nada to main
+[33ma7790fe[m HEAD@{9}: reset: moving to HEAD
+[33ma7790fe[m HEAD@{10}: commit: Add delete category feature
+[33m91f7795[m HEAD@{11}: checkout: moving from main to nada
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{12}: reset: moving to HEAD
+[33mfc2665b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m HEAD@{13}: pull origin main: Fast-forward
+[33mafcfbef[m HEAD@{14}: checkout: moving from main to main
+[33mafcfbef[m HEAD@{15}: pull origin main: Fast-forward
+[33m84f3b3d[m HEAD@{16}: checkout: moving from nada to main
+[33m91f7795[m HEAD@{17}: commit: Complete Welcome Screen and Intent Navigation
+[33ma5cf396[m HEAD@{18}: commit: Add Welcome screen UI
+[33m4dc1286[m[33m ([m[1;31morigin/add-database-logic[m[33m, [m[1;32madd-database-logic[m[33m)[m HEAD@{19}: checkout: moving from add-database-logic to nada
+[33m4dc1286[m[33m ([m[1;31morigin/add-database-logic[m[33m, [m[1;32madd-database-logic[m[33m)[m HEAD@{20}: checkout: moving from main to add-database-logic
+[33m84f3b3d[m HEAD@{21}: clone: from https://github.com/FCIS-Scribl/Scribl
