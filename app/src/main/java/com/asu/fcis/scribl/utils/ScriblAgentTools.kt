@@ -26,12 +26,14 @@ data class NoteDto(
 data class NoteSummaryDto(
     val noteId: Int,
     val title: String,
-    val content: String
+    val content: String,
+    val categoryName: String
 )
 
 class ScriblAgentTools(context: Context) {
     private val database = ScriblDatabase.getDatabase(context)
     private val noteDao = database.noteDao()
+    private val categoryDao = database.categoryDao()
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
 
     private fun NoteEntity.toDto() = NoteDto(
@@ -46,29 +48,27 @@ class ScriblAgentTools(context: Context) {
     )
 
 
-     /**Search for notes containing the query in title or content.*/
-
-    suspend fun searchNotes(query: String): AgentToolResult<List<NoteDto>> {
-        if (query.isBlank()) {
+    suspend fun searchNotes(query: String, categoryId: Int? = null): AgentToolResult<List<NoteDto>> {
+        if (query.isBlank() && categoryId == null) {
             return AgentToolResult(
                 success = false,
-                message = "Search query cannot be blank.",
+                message = "Search query or category filter cannot be blank.",
                 data = emptyList()
             )
         }
         return try {
-            val notes = noteDao.searchNotesList(query.trim())
+            val notes = noteDao.searchNotesWithCategoryList(query.trim(), categoryId)
             val dtos = notes.map { it.toDto() }
             if (dtos.isEmpty()) {
                 AgentToolResult(
                     success = true,
-                    message = "No notes found matching query: '$query'.",
+                    message = "No notes found matching your search.",
                     data = emptyList()
                 )
             } else {
                 AgentToolResult(
                     success = true,
-                    message = "Successfully found ${dtos.size} notes matching query: '$query'.",
+                    message = "Successfully found ${dtos.size} matching notes.",
                     data = dtos
                 )
             }
@@ -81,15 +81,15 @@ class ScriblAgentTools(context: Context) {
         }
     }
 
-    /**Return recent notes first, ordered by creation date descending.*/
-    suspend fun getRecentNotes(limit: Int): AgentToolResult<List<NoteDto>> {
+
+    suspend fun getRecentNotes(limit: Int = 10): AgentToolResult<List<NoteDto>> {
         val validLimit = if (limit <= 0) 10 else limit
         return try {
             val notes = noteDao.getRecentNotesList(validLimit)
             val dtos = notes.map { it.toDto() }
             AgentToolResult(
                 success = true,
-                message = "Successfully retrieved ${dtos.size} recent notes (limit: $validLimit).",
+                message = "Successfully retrieved ${dtos.size} recent notes.",
                 data = dtos
             )
         } catch (e: Exception) {
@@ -101,36 +101,66 @@ class ScriblAgentTools(context: Context) {
         }
     }
 
-    /**
-     Fetch notes belonging to the specified category from Room for summarization.
-     */
-    suspend fun getNotesForSummary(categoryId: Int): AgentToolResult<List<NoteSummaryDto>> {
+
+    suspend fun getNotesForSummary(categoryName: String): AgentToolResult<List<NoteSummaryDto>> {
+        if (categoryName.isBlank()) {
+            return AgentToolResult(
+                success = false,
+                message = "Please specify which category name you would like to summarize.",
+                data = emptyList()
+            )
+        }
         return try {
-            val notes = noteDao.getNotesByCategoryList(categoryId)
+            val categories = categoryDao.getAllCategoriesList()
+            val trimmedName = categoryName.trim()
+            val matchingCategories = categories.filter {
+                it.name.equals(trimmedName, ignoreCase = true) || it.name.contains(trimmedName, ignoreCase = true)
+            }
+
+            if (matchingCategories.isEmpty()) {
+                return AgentToolResult(
+                    success = false,
+                    message = "No category matching '$trimmedName' was found. Available categories: ${categories.joinToString { it.name }}",
+                    data = emptyList()
+                )
+            }
+
+            if (matchingCategories.size > 1) {
+                return AgentToolResult(
+                    success = false,
+                    message = "Multiple categories match '$trimmedName': ${matchingCategories.joinToString { it.name }}. Please clarify which one you mean.",
+                    data = emptyList()
+                )
+            }
+
+            val category = matchingCategories.first()
+            val notes = noteDao.getNotesByCategoryList(category.id)
             val dtos = notes.map {
                 NoteSummaryDto(
                     noteId = it.id,
                     title = it.title,
-                    content = it.content
+                    content = it.content,
+                    categoryName = category.name
                 )
             }
+
             if (dtos.isEmpty()) {
                 AgentToolResult(
                     success = true,
-                    message = "No notes found for category ID $categoryId.",
+                    message = "No notes found in category '${category.name}'.",
                     data = emptyList()
                 )
             } else {
                 AgentToolResult(
                     success = true,
-                    message = "Successfully retrieved ${dtos.size} notes for summary (category ID $categoryId).",
+                    message = "Successfully retrieved ${dtos.size} notes for category '${category.name}'.",
                     data = dtos
                 )
             }
         } catch (e: Exception) {
             AgentToolResult(
                 success = false,
-                message = "Error retrieving notes for summary: ${e.localizedMessage}",
+                message = "Error resolving category summary: ${e.localizedMessage}",
                 data = null
             )
         }

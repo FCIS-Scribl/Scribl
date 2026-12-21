@@ -150,6 +150,26 @@ fun HomeScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        // Ask AI Assistant Button
+        Button(
+            onClick = {
+                val intent = Intent(context, com.asu.fcis.scribl.AiAssistantActivity::class.java)
+                context.startActivity(intent)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Purple)
+        ) {
+            Text(
+                text = "Ask Scribl AI Assistant",
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         // Search Results
         if (searchQuery.isNotBlank()) {
 

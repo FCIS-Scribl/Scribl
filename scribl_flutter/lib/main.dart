@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(const ScriblFlutterApp());
 
@@ -64,6 +65,18 @@ class _FlutterNotesScreenState extends State<FlutterNotesScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
+            // Prominent Return Button at the Top
+            ElevatedButton.icon(
+              onPressed: () => SystemNavigator.pop(),
+              icon: const Icon(Icons.arrow_back),
+              label: const Text('Return to Jetpack Compose'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.deepPurple,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48),
+              ),
+            ),
+            const SizedBox(height: 16),
             Row(
               children: [
                 Expanded(

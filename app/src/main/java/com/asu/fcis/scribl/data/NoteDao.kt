@@ -37,6 +37,14 @@ interface NoteDao {
 """)
     suspend fun searchNotesList(searchQuery: String): List<NoteEntity>
 
+    @Query("""
+    SELECT * FROM notes
+    WHERE (title LIKE '%' || :searchQuery || '%' OR content LIKE '%' || :searchQuery || '%')
+      AND (:categoryId IS NULL OR category_id = :categoryId)
+    ORDER BY is_pinned DESC, updated_at DESC
+""")
+    suspend fun searchNotesWithCategoryList(searchQuery: String, categoryId: Int?): List<NoteEntity>
+
     @Query("SELECT * FROM notes ORDER BY created_at DESC LIMIT :limit")
     suspend fun getRecentNotesList(limit: Int): List<NoteEntity>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
